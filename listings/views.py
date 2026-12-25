@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Sum, Count, Q
 from .models import Listing, Category, Favorite
-from .forms import ListingForm
+from .forms import Listingform
 
 def listing_detail_view(request, pk):
     listing = get_object_or_404(Listing.objects.select_related('category', 'owner'), pk=pk)
