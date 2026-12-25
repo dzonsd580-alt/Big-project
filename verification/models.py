@@ -8,6 +8,7 @@ CITY_CHOICES=[
     ('andijan', 'Andijan'),
     ('namangan', 'Namangan'),
     ('fergana', 'Fergana'),
+    ('other', 'Other'),
     ]
 
 class User(AbstractUser):
