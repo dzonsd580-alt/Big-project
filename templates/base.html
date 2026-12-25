@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bazaar — Marketplace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            
+            <!-- Brand Logo + Shopping Cart SVG -->
+            <a href="{% url 'home' %}" class="brand">
+                <span>Bazaar</span>
+                <svg class="cart-icon" xmlns="http://w3.org" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </a>
+
+            <!-- Main Navigation Links -->
+            <nav class="nav-links">
+                <a href="{% url 'listing-list' %}">Listings</a>
+                <a href="{% url 'categories' %}">Categories</a>
+                <a href="{% url 'stats' %}">Stats</a>
+                <a href="{% url 'listing-create' %}" class="btn btn-post">+ Post a listing</a>
+            </nav>
+
+            <!-- Right Side: User Links & Auth Buttons -->
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'favorites' %}" class="nav-item">❤️ Favorites</a>
+                    <a href="{% url 'inbox' %}" class="nav-item">💬 Inbox ({{ user.unread_count }})</a>
+                    <a href="{% url 'my-listings' %}" class="nav-item">My listings</a>
+                    <a href="{% url 'profile' %}" class="nav-item user-link">👤 {{ user.username }}</a>
+
+                    <!-- Logout (POST only) -->
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-logout">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-register">Register</a>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Bazaar Marketplace. Buy and sell easily.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

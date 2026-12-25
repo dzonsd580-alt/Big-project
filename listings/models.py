@@ -26,7 +26,7 @@ class Listing(models.Model):
     description=models.TextField()
     price=models.PositiveIntegerField()
     category=models.ForeignKey(Category, on_delete=models.CASCADE, related_name='listing')
-    owner=models.ForeignKey(settings.AUTH_USER_MODEL, related_name='listings')
+    owner=models.ForeignKey(settings.AUTH_USER_MODEL, related_name='listings', on_delete=models.CASCADE)
     city=models.CharField(max_length=20,choices=CITY_CHOICE)
     condition=models.CharField(choices=[('new','New'), ('used','Used')])
     photo=models.ImageField(upload_to='listings/', blank=True)

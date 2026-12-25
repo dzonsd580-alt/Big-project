@@ -9,12 +9,17 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
+
+
+
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv = (BASE_DIR/ '.env')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -32,7 +37,8 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'verification',
-    'bazaar',
+    'chat',
+    'listings',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -126,20 +132,19 @@ STATICFILES_DIRS =[ BASE_DIR / 'static']
 
 
 
-EMAIL_HOST_USER=os.getenv('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD=os.getenv('EMAIL_HOST_PASSWORD')
+email_user = os.getenv('EMAIL_HOST_USER')
+email_password = os.getenv('EMAIL_HOST_PASSWORD')
 
-
-if EMAIL_HOST_USER:
+if email_user:
     MAILERS = {
         'default': {
             'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
             'HOST': 'https://gmail.com',
             'PORT': 587,
             'USE_TLS': True,
-            'USERNAME': os.getenv('EMAIL_HOST_USER'),
-            'PASSWORD': os.getenv('EMAIL_HOST_PASSWORD'),
-            'DEFAULT_FROM_EMAIL': os.getenv('EMAIL_HOST_USER'),
+            'USER': email_user,
+            'PASSWORD': email_password,
+            'DEFAULT_FROM_EMAIL': email_user,
         },
     }
 else:
@@ -153,7 +158,17 @@ else:
 
 
 
+
 MEDIA_URL='media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 LOGIN_URL='login'
+
+
+AUTH_USER_MODEL = 'verification.User'
+
+
+AUTHENTICATION_BACKENDS = [
+    'accounts.backends.EmailOrUsernameBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]

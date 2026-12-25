@@ -1,0 +1,309 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7fa;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar (#005ea1) */
+.navbar {
+    background-color: #005ea1;
+    color: #ffffff;
+    padding: 14px 0;
+    box-shadow: 0 3px 10px rgba(0, 94, 161, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Brand & Gold Cart Icon */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: opacity 0.2s;
+}
+
+.brand:hover {
+    opacity: 0.92;
+}
+
+.cart-icon {
+    color: #f5b041; /* Золотой цвет тележки */
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Center Navigation Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a:not(.btn) {
+    color: #e0f0ff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:not(.btn):hover {
+    color: #f5b041; /* Золотая подсветка при наведении */
+}
+
+/* Right Side Actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-item:hover {
+    color: #f5b041;
+}
+
+.user-link {
+    color: #f5b041; /* Золотой никнейм */
+    font-weight: 700;
+}
+
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Золотые акцентные кнопки (+ Post a listing и Register) */
+.btn-post,
+.btn-register {
+    background-color: #f5b041;
+    color: #00335a;
+}
+
+.btn-post:hover,
+.btn-register:hover {
+    background-color: #e59e2c;
+}
+
+/* Кнопка Login с золотой рамкой */
+.btn-login {
+    background-color: transparent;
+    color: #f5b041;
+    border: 1.5px solid #f5b041;
+}
+
+.btn-login:hover {
+    background-color: rgba(245, 176, 65, 0.15);
+}
+
+/* Кнопка Logout */
+.btn-logout {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-logout:hover {
+    background-color: #b91c1c;
+}
+
+/* Main Content & Footer */
+.main-content {
+    flex: 1;
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+.footer {
+    background-color: #005ea1;
+    color: #e0f0ff;
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.88rem;
+    margin-top: auto;
+    border-top: 3px solid #f5b041; /* Золотая полоска сверху футера */
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-actions {
+        margin-left: 0;
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}
+/* ================= AUTH FORMS (Register, Login, Verify) ================= */
+.auth-card {
+    max-width: 440px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 94, 161, 0.08);
+    border-top: 4px solid #005ea1;
+}
+
+.auth-title {
+    color: #005ea1;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.auth-subtitle {
+    color: #6b7280;
+    font-size: 0.92rem;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.auth-form .form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* Стили для всех инпутов, которые генерирует Django */
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="number"],
+.auth-form select,
+.auth-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background-color: #f9fafb;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+    outline: none;
+    border-color: #005ea1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 94, 161, 0.15);
+}
+
+/* Ошибки формы */
+.alert-error {
+    background-color: #fee2e2;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 0.83rem;
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Кнопка на всю ширину */
+.btn-full {
+    width: 100%;
+    padding: 11px;
+    font-size: 1rem;
+    margin-top: 6px;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #4b5563;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.auth-footer a {
+    color: #005ea1;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}

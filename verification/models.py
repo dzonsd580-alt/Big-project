@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 CITY_CHOICES=[
-        ('tashkent', 'Tashkent'),
+    ('tashkent', 'Tashkent'),
     ('samarkand', 'Samarkand'),
     ('bukhara', 'Bukhara'),
     ('andijan', 'Andijan'),
@@ -35,10 +35,10 @@ class Emailcode(models.Model):
 
 
 class Review(models.Model):
-    seller=models.ForeignKey(User,on_delete=models.CASCADE, related_name='reviews')
+    seller=models.ForeignKey(User,on_delete=models.CASCADE, related_name='reviews_received')
     author=models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_written')
     rating=models.PositiveSmallIntegerField(choices=[(1, '1'), (2, '2'), (3, '3'), (4, '4'), (5, '5')])
     text=models.TextField()
-    created_at=models.DateTimeField(auto_created=True)
+    created_at=models.DateTimeField(auto_now_add=True)
 
 
