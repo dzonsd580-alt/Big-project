@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Listing — Bazaar{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="text-align: center;">
+    <h2 class="auth-title" style="color: #dc2626;">Are you sure?</h2>
+    <p class="auth-subtitle">
+        Do you really want to delete <strong>"{{ listing.title }}"</strong>? This action cannot be undone.
+    </p>
+
+    <form method="post" style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-logout" style="padding: 10px 24px;">Delete</button>
+        <a href="{% url 'listing-detail' listing.pk %}" class="btn" style="background: #e5e7eb; color: #374151; padding: 10px 24px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

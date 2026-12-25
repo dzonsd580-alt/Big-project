@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ listing.title }} — Bazaar{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+    
+    <!-- Левая колонка: Фото и описание -->
+    <div style="background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+        {% if listing.is_sold %}
+            <div style="background: #dc2626; color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 6px; display: inline-block; margin-bottom: 14px; letter-spacing: 1px;">
+                SOLD
+            </div>
+        {% endif %}
+
+        {% if listing.photo %}
+            <img src="{{ listing.photo.url }}" alt="{{ listing.title }}"
+                 style="width: 100%; max-height: 450px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+        {% endif %}
+
+        <h1 style="font-size: 1.8rem; color: #111827; margin-bottom: 8px;">{{ listing.title }}</h1>
+        <div style="font-size: 1.5rem; font-weight: 800; color: #005ea1; margin-bottom: 16px;">
+            {{ listing.price }} so'm
+        </div>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; color: #6b7280; font-size: 0.9rem; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb;">
+            <span>📍 {{ listing.get_city_display }}</span>
+            <span>🏷️ {{ listing.category.name }}</span>
+            <span>✨ Condition: <strong>{{ listing.get_condition_display }}</strong></span>
+            <span>👁️ {{ listing.views }} views</span>
+            <span>❤️ {{ listing.favorited_by.count }} saved</span>
+            <span>📅 {{ listing.created_at|date:"d M Y" }}</span>
+        </div>
+
+        <h3 style="margin-bottom: 8px; color: #374151;">Description</h3>
+        <p style="white-space: pre-line; color: #4b5563; line-height: 1.6;">{{ listing.description }}</p>
+    </div>
+
+    <!-- Правая колонка: Действия, Продавец, Сообщение -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <!-- Панель управления для владельца -->
+        {% if user == listing.owner %}
+            <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-top: 4px solid #f5b041;">
+                <h3 style="margin-bottom: 12px; color: #005ea1;">Manage Your Listing</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="{% url 'listing-update' listing.pk %}" class="btn btn-register" style="text-align: center;">✏️ Edit</a>
+                    
+                    <form method="post" action="{% url 'listing-sold' listing.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn" style="width: 100%; background: #005ea1; color: #fff;">
+                            {% if listing.is_sold %}🔄 Mark as Available{% else %}✅ Mark as Sold{% endif %}
+                        </button>
+                    </form>
+
+                    <a href="{% url 'listing-delete' listing.pk %}" class="btn btn-logout" style="text-align: center;">🗑️ Delete</a>
+                </div>
+            </div>
+        {% elif user.is_authenticated %}
+            <!-- Кнопка Избранное для покупателя -->
+            <div style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                <form method="post" action="{% url 'favorite-toggle' listing.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn" style="width: 100%; background: #f3f4f6; color: #111827; border: 1px solid #d1d5db;">
+                        {% if is_favorited %}💔 Remove from Favorites{% else %}❤️ Save to Favorites{% endif %}
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
+        <!-- Блок продавца -->
+        <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+            <h3 style="margin-bottom: 12px; color: #005ea1;">Seller</h3>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                {% if listing.owner.avatar %}
+                    <img src="{{ listing.owner.avatar.url }}" alt="{{ listing.owner.username }}"
+                         style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                {% else %}
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: #005ea1; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                        {{ listing.owner.username|first|upper }}
+                    </div>
+                {% endif %}
+                <div>
+                    <a href="{% url 'seller-detail' listing.owner.pk %}" style="font-weight: 700; color: #111827; text-decoration: none; font-size: 1.05rem;">
+                        {{ listing.owner.username }}
+                    </a>
+                    <div style="font-size: 0.85rem; color: #6b7280;">
+                        ⭐ {% if seller_rating %}{{ seller_rating|floatformat:1 }}{% else %}No reviews{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if listing.owner.phone %}
+                <p style="font-size: 0.9rem; margin-bottom: 4px;">📞 {{ listing.owner.phone }}</p>
+            {% endif %}
+            {% if listing.owner.city %}
+                <p style="font-size: 0.9rem; margin-bottom: 12px;">📍 {{ listing.owner.get_city_display }}</p>
+            {% endif %}
+
+            <a href="{% url 'seller-detail' listing.owner.pk %}" style="color: #005ea1; font-size: 0.9rem; font-weight: 600;">
+                View seller profile →
+            </a>
+        </div>
+
+        <!-- Форма отправки сообщения продавцу -->
+        {% if user.is_authenticated and user != listing.owner %}
+            <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                <h3 style="margin-bottom: 10px; color: #005ea1;">Write to the seller</h3>
+                <form method="post" action="{% url 'message-send' listing.pk %}" class="auth-form">
+                    {% csrf_token %}
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <textarea name="text" rows="3" required placeholder="Hello! Is this item still available?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-register btn-full">Send Message</button>
+                </form>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Другие объявления этого продавца -->
+{% if other_listings %}
+    <div style="margin-top: 40px;">
+        <h3 style="margin-bottom: 16px; color: #005ea1;">Other listings from {{ listing.owner.username }}</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+            {% for item in other_listings %}
+                <a href="{% url 'listing-detail' item.pk %}" style="background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                    {% if item.photo %}
+                        <img src="{{ item.photo.url }}" alt="{{ item.title }}" style="width: 100%; height: 160px; object-fit: cover;">
+                    {% endif %}
+                    <div style="padding: 12px;">
+                        <div style="font-weight: 700; margin-bottom: 4px;">{{ item.title }}</div>
+                        <div style="color: #005ea1; font-weight: 800;">{{ item.price }} so'm</div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

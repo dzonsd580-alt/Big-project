@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Edit Listing{% else %}Post a Listing{% endif %} — Bazaar{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="max-width: 600px;">
+    <h2 class="auth-title">{% if is_edit %}Edit Listing{% else %}Post a New Listing{% endif %}</h2>
+    <p class="auth-subtitle">Fill in the details about your item</p>
+
+    {% if form.non_field_errors %}
+        <div class="alert-error">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="field-error">
+                        {% for error in field.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-register btn-full">
+            {% if is_edit %}Save Changes{% else %}Publish Listing{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}
