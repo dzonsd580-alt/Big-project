@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Market Statistics — Bazaar{% endblock %}
+
+{% block content %}
+<h1 style="color: #005ea1; margin-bottom: 24px;">Market Statistics</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 36px;">
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #005ea1;">
+        <div style="color: #6b7280; font-size: 0.9rem;">Total Listings</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: #111827;">{{ overall.total_listings }}</div>
+    </div>
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #10b981;">
+        <div style="color: #6b7280; font-size: 0.9rem;">Sold Listings</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: #111827;">{{ overall.sold_listings }}</div>
+    </div>
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #f5b041;">
+        <div style="color: #6b7280; font-size: 0.9rem;">Registered Users</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: #111827;">{{ total_users }}</div>
+    </div>
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #6366f1;">
+        <div style="color: #6b7280; font-size: 0.9rem;">Average Price</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: #111827;">{{ overall.avg_price|floatformat:0|default:0 }} so'm</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 36px;">
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+        <h2 style="color: #005ea1; font-size: 1.25rem; margin-bottom: 14px;">By Category</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+            <tr style="border-bottom: 2px solid #e5e7eb; text-align: left; color: #6b7280;">
+                <th style="padding: 8px 0;">Category</th>
+                <th>Listings</th>
+                <th>Avg Price</th>
+            </tr>
+            {% for cat in categories_stats %}
+                <tr style="border-bottom: 1px solid #f3f4f6;">
+                    <td style="padding: 10px 0; font-weight: 600;">{{ cat.name }}</td>
+                    <td>{{ cat.listings_count }}</td>
+                    <td style="color: #005ea1; font-weight: 700;">{{ cat.avg_price|floatformat:0|default:0 }} so'm</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" style="padding: 10px 0; color: #6b7280;">No data</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+        <h2 style="color: #005ea1; font-size: 1.25rem; margin-bottom: 14px;">By City</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+            <tr style="border-bottom: 2px solid #e5e7eb; text-align: left; color: #6b7280;">
+                <th style="padding: 8px 0;">City</th>
+                <th>Listings</th>
+            </tr>
+            {% for c in cities_stats %}
+                <tr style="border-bottom: 1px solid #f3f4f6;">
+                    <td style="padding: 10px 0; font-weight: 600;">{{ c.name }}</td>
+                    <td style="color: #005ea1; font-weight: 700;">{{ c.total }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="2" style="padding: 10px 0; color: #6b7280;">No data</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+        <h3 style="color: #005ea1; margin-bottom: 12px;">🏆 Top 5 Sellers (by Listings)</h3>
+        {% for seller in top_sellers_listings %}
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                <a href="{% url 'seller-detail' seller.pk %}" style="color: #111827; font-weight: 600; text-decoration: none;">{{ seller.username }}</a>
+                <span style="color: #005ea1; font-weight: 700;">{{ seller.listings_count }} items</span>
+            </div>
+        {% empty %}
+            <p style="color: #6b7280;">No sellers yet.</p>
+        {% endfor %}
+    </div>
+
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+        <h3 style="color: #005ea1; margin-bottom: 12px;">⭐ Top 5 Sellers (by Rating)</h3>
+        {% for seller in top_sellers_rating %}
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                <a href="{% url 'seller-detail' seller.pk %}" style="color: #111827; font-weight: 600; text-decoration: none;">{{ seller.username }}</a>
+                <span style="color: #d97706; font-weight: 700;">⭐ {{ seller.avg_rating|floatformat:1 }} ({{ seller.reviews_count }})</span>
+            </div>
+        {% empty %}
+            <p style="color: #6b7280;">No rated sellers yet.</p>
+        {% endfor %}
+    </div>
+
+    <div style="background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+        <h3 style="color: #005ea1; margin-bottom: 12px;">👁️ Top 5 Most Viewed Listings</h3>
+        {% for item in top_viewed_listings %}
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6; gap: 10px;">
+                <a href="{% url 'listing-detail' item.pk %}" style="color: #111827; font-weight: 600; text-decoration: none;">{{ item.title|truncatechars:25 }}</a>
+                <span style="color: #005ea1; font-weight: 700; white-space: nowrap;">{{ item.views }} views</span>
+            </div>
+        {% empty %}
+            <p style="color: #6b7280;">No listings yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

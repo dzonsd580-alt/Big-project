@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Message — Bazaar{% endblock %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-top: 4px solid #005ea1;">
+    <a href="{% url 'inbox' %}" style="color: #005ea1; text-decoration: none; font-size: 0.9rem; font-weight: 600;">← Back to Inbox</a>
+
+    <div style="margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb;">
+        <div style="font-size: 0.9rem; color: #6b7280; margin-bottom: 4px;">
+            Listing: <a href="{% url 'listing-detail' msg.listing.pk %}" style="color: #005ea1; font-weight: 700;">{{ msg.listing.title }}</a>
+        </div>
+        <div style="font-size: 0.95rem;">
+            <strong>From:</strong> {{ msg.sender.username }} &nbsp;→&nbsp; <strong>To:</strong> {{ msg.receiver.username }}
+        </div>
+        <div style="font-size: 0.82rem; color: #9ca3af; margin-top: 4px;">{{ msg.created_at|date:"d M Y, H:i" }}</div>
+    </div>
+
+    <div style="padding: 20px 0; font-size: 1.05rem; color: #1f2937; white-space: pre-line; line-height: 1.6;">
+        {{ msg.text }}
+    </div>
+
+    <!-- Форма ответа -->
+    <div style="padding-top: 18px; border-top: 1px solid #e5e7eb;">
+        <h3 style="margin-bottom: 10px; color: #005ea1;">Reply</h3>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <textarea name="text" rows="3" required placeholder="Write your reply..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-register">Send Reply</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,28 +1,27 @@
-from django.shortcuts import render ,redirect , get_object_or_404
-from .froms import Registration
 import secrets
-from .models import Emailcode
+from django.shortcuts import render, redirect, get_object_or_404
 from django.core.mail import send_mail
-from django.contrib.auth import login, get_user_model,authenticate,logout
-import secrets
+from django.contrib.auth import login, get_user_model, authenticate, logout
 from django.contrib.auth.password_validation import validate_password
-from django.db.models import Avg, Count
-from .models import Review
-from .froms import ProfileEditForm, ReviewForm
-from listings.models import Listing, Favorite
 from django.contrib.auth.decorators import login_required
+from django.db.models import Avg, Count
+from .models import Emailcode, Review
+from .froms import Registration, ProfileEditForm, ReviewForm
+from listings.models import Listing, Favorite
+
+User = get_user_model()
 
 def register(request):
-    if request.method=='POST':
-        form= Registration(request.POST)
+    if request.method == 'POST':
+        form = Registration(request.POST)
         if form.is_valid():
-            user=form.save(commit=False)
+            user = form.save(commit=False)
             user.set_password(form.cleaned_data['password'])
-            user.is_active=False
+            user.is_active = False
             user.save()
 
-            code=(secrets.randbelow(899999)+100000)
-            Emailcode.objects.create(user=user ,code=code)
+            code = str(secrets.randbelow(900000) + 100000)
+            Emailcode.objects.create(user=user, code=code)
 
             send_mail(
                 subject='Confirm code Bazaar',
@@ -32,40 +31,38 @@ def register(request):
             )
             return redirect('verify-code', pk=user.pk)
     else:
-        form=Registration()
-    return render(request,'verification/register.html',{'form':form})
+        form = Registration()
+    return render(request, 'verification/register.html', {'form': form})
 
-User= get_user_model()
+def verify_code(request, pk):
+    user = get_object_or_404(User, pk=pk)
+    error = None
 
-def verify_code(request,pk):
-    user=get_object_or_404(User,pk=pk)
-    error=None
+    if request.method == 'POST':
+        code_input = request.POST.get('code', '').strip()
+        email_code = Emailcode.objects.filter(user=user).last()
 
-    if request.method=='POST':
-        code_input=request.POST.get('code', '').strip()
-        email_code=Emailcode.objects.filter(user=user).last()
-
-
-        if email_code and code_input==email_code:
-            user.is_active=True
+        if email_code and code_input == email_code.code:
+            user.is_active = True
             user.save()
             email_code.delete()
-            login(request,user,backend='django.contrib.auth.backends.ModelBackend')
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+            return redirect('home')
         else:
-            error='Wrong code try again'
-        return render(request, 'verification/verify_code.html', {'user':user,'error':error})
+            error = 'Wrong code, try again.'
 
+    return render(request, 'verification/verify_code.html', {'user_obj': user, 'error': error})
 
-def resend_code(request,pk):
-    user=get_object_or_404(User,pk=pk)
+def resend_code(request, pk):
+    user = get_object_or_404(User, pk=pk)
 
     Emailcode.objects.filter(user=user).delete()
-    code=(secrets.randbelow(899999)+100000)
-    Emailcode.objects.create(user=user,code=code)
+    code = str(secrets.randbelow(900000) + 100000)
+    Emailcode.objects.create(user=user, code=code)
 
     send_mail(
         subject='Bazaar verify code',
-        message=f'This your resended verify code {code}',
+        message=f'This is your resent verify code: {code}',
         from_email=None,
         recipient_list=[user.email],
     )
@@ -73,67 +70,65 @@ def resend_code(request,pk):
     return redirect('verify-code', pk=user.pk)
 
 def login_(request):
-    error=None
-    if request.method=='POST':
-        login_input=request.POST.get('username','').strip()
-        password=request.POST.get('password','')
+    error = None
+    if request.method == 'POST':
+        login_input = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
 
-        user=authenticate(request,username=login_input, password=password)
+        user = authenticate(request, username=login_input, password=password)
 
         if user is not None:
             login(request, user)
             return redirect('home')
         else:
-            error='Invalid email/username or password, or account is not verified.'
+            error = 'Invalid email/username or password, or account is not verified.'
 
-    return render(request, 'verification/login.html',{'user':user,'error':error})
+    return render(request, 'verification/login.html', {'error': error})
 
 def logout_(request):
-    if request.method=='POST':
+    if request.method == 'POST':
         logout(request)
     return redirect('home')
 
-
 def reset_password(request):
-    error=None
-    if request.method=='POST':
-        email=request.POST.get('email','').strip()
-        user=User.objects.filter(email_iexact=email,is_active=True).first()
+    error = None
+    if request.method == 'POST':
+        email = request.POST.get('email', '').strip()
+        user = User.objects.filter(email__iexact=email, is_active=True).first()
 
         if not user:
-            error='No user find with this email'
+            error = 'No active user found with this email.'
         else:
             Emailcode.objects.filter(user=user).delete()
-            code=(secrets.randbelow((899999)+100000))
-            Emailcode.objects.create(user=user,code=code)
+            code = str(secrets.randbelow(900000) + 100000)
+            Emailcode.objects.create(user=user, code=code)
 
             send_mail(
                 subject='Code for reset password',
-                message=f'here is code {code}',
+                message=f'Here is your code: {code}',
                 from_email=None,
                 recipient_list=[user.email],
             )
-            return redirect('reset_password', pk=user.pk)
-        return render(request,'verification/reset_password.html', {'error':error})
+            return redirect('password-reset-confirm', pk=user.pk)
 
+    return render(request, 'verification/password_reset.html', {'error': error})
 
-def password_confirm(reqeust,pk):
-    user=get_object_or_404(User,pk=pk)
+def password_confirm(request, pk):
+    user = get_object_or_404(User, pk=pk)
+    errors = []
 
-    errors=[]
+    if request.method == 'POST':
+        code_input = request.POST.get('code', '').strip()
+        new_password = request.POST.get('new_password', '')
+        confirm_password = request.POST.get('confirm_password', '')
 
-    if reqeust.method=='POST':
-        code_input=reqeust.POST.get('code','').strip()
-        new_password=reqeust.POST.get('password','')
-        confirm_password=reqeust.POST.get('confirm_password','')
+        email_code = Emailcode.objects.filter(user=user).last()
 
-        email_code=Emailcode.objects.filter(user=user).last()
-
-        if not email_code or code_input!=email_code:
-            errors.append('Wrong verification')
+        if not email_code or code_input != email_code.code:
+            errors.append('Wrong verification code.')
 
         if new_password != confirm_password:
-            errors.append('Passwords dont match')
+            errors.append('Passwords do not match.')
 
         if not errors:
             try:
@@ -146,11 +141,8 @@ def password_confirm(reqeust,pk):
             user.save()
             email_code.delete()
             return redirect('login')
-        return render(reqeust,'verification/password_confirm.html',{'user_obj':user, 'errors':errors})
 
-
-
-
+    return render(request, 'verification/password_reset_confirm.html', {'user_obj': user, 'errors': errors})
 
 @login_required
 def profile_view(request):
@@ -166,7 +158,7 @@ def profile_view(request):
         'favorites_count': favorites_count,
         'avg_rating': avg_rating,
     }
-    return render(request, 'accounts/profile.html', context)
+    return render(request, 'verification/profile.html', context)
 
 @login_required
 def profile_edit_view(request):
@@ -177,8 +169,7 @@ def profile_edit_view(request):
             return redirect('profile')
     else:
         form = ProfileEditForm(instance=request.user)
-    return render(request, 'accounts/profile_edit.html', {'form': form})
-
+    return render(request, 'verification/profile_edit.html', {'form': form})
 
 def seller_detail_view(request, pk):
     seller = get_object_or_404(User, pk=pk)
@@ -189,7 +180,6 @@ def seller_detail_view(request, pk):
     reviews = Review.objects.filter(seller=seller).select_related('author').order_by('-created_at')
     rating_stats = reviews.aggregate(avg_rating=Avg('rating'), total_reviews=Count('id'))
 
-    
     can_review = False
     if request.user.is_authenticated and request.user != seller:
         already_reviewed = Review.objects.filter(seller=seller, author=request.user).exists()
@@ -206,7 +196,7 @@ def seller_detail_view(request, pk):
         'can_review': can_review,
         'form': form,
     }
-    return render(request, 'accounts/seller_detail.html', context)
+    return render(request, 'verification/seller_detail.html', context)
 
 @login_required
 def review_create_view(request, pk):
@@ -220,7 +210,6 @@ def review_create_view(request, pk):
                 review.author = request.user
                 review.save()
     return redirect('seller-detail', pk=seller.pk)
-
 
 @login_required
 def review_delete_view(request, pk):

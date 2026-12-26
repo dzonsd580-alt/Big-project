@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Inbox — Bazaar{% endblock %}
+
+{% block content %}
+<h1 style="color: #005ea1; margin-bottom: 20px;">Messages</h1>
+
+<!-- Вкладки Received / Sent -->
+<div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <a href="{% url 'inbox' %}" class="btn" 
+       style="{% if box == 'received' %}background: #005ea1; color: #fff;{% else %}background: #e5e7eb; color: #374151;{% endif %}">
+        📥 Received
+    </a>
+    <a href="{% url 'inbox' %}?box=sent" class="btn" 
+       style="{% if box == 'sent' %}background: #005ea1; color: #fff;{% else %}background: #e5e7eb; color: #374151;{% endif %}">
+        📤 Sent
+    </a>
+</div>
+
+<div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); overflow: hidden;">
+    {% for msg in messages_list %}
+        <a href="{% url 'message-detail' msg.pk %}" 
+           style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; text-decoration: none; color: inherit; gap: 16px; flex-wrap: wrap; {% if box == 'received' and not msg.is_read %}background: #f0f7ff; font-weight: 700;{% endif %}">
+            
+            <div style="min-width: 150px;">
+                {% if box == 'received' %}
+                    From: {{ msg.sender.username }}
+                {% else %}
+                    To: {{ msg.receiver.username }}
+                {% endif %}
+            </div>
+
+            <div style="flex: 1; color: #374151;">
+                <span style="color: #005ea1;">[{{ msg.listing.title }}]</span> — {{ msg.text|truncatechars:50 }}
+            </div>
+
+            <div style="font-size: 0.85rem; color: #6b7280;">
+                {{ msg.created_at|date:"d M Y, H:i" }}
+            </div>
+        </a>
+    {% empty %}
+        <p style="padding: 24px; color: #6b7280;">No messages in this folder yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

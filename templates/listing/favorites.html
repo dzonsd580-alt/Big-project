@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}My Favorites — Bazaar{% endblock %}
+
+{% block content %}
+<h1 style="color: #005ea1; margin-bottom: 24px;">My Favorites</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+    {% for fav in favorites %}
+        <div style="background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column;">
+            <a href="{% url 'listing-detail' fav.listing.pk %}" style="text-decoration: none; color: inherit;">
+                {% if fav.listing.photo %}
+                    <img src="{{ fav.listing.photo.url }}" alt="{{ fav.listing.title }}" style="width: 100%; height: 180px; object-fit: cover;">
+                {% endif %}
+                <div style="padding: 14px;">
+                    <div style="font-size: 0.8rem; color: #6b7280; margin-bottom: 4px;">{{ fav.listing.category.name }} · {{ fav.listing.get_city_display }}</div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: #111827;">{{ fav.listing.title }}</h3>
+                    <div style="font-weight: 800; color: #005ea1; font-size: 1.15rem;">{{ fav.listing.price }} so'm</div>
+                </div>
+            </a>
+
+            <div style="padding: 12px 14px; border-top: 1px solid #e5e7eb; margin-top: auto;">
+                <form method="post" action="{% url 'favorite-toggle' fav.listing.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-logout" style="width: 100%; padding: 7px;">💔 Remove</button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <p style="color: #6b7280; font-size: 1.1rem;">You have no favorites yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

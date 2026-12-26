@@ -7,8 +7,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f4f7fa;
-    color: #1f2937;
+    background: linear-gradient(180deg, #ffffff 0%, #fdfbf5 50%, #f9f5e8 100%);
+    color: #2c2518;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -22,12 +22,13 @@ body {
     padding: 0 20px;
 }
 
-/* Navbar (#005ea1) */
+/* ================= WHITE & GLOWING GOLD NAVBAR ================= */
 .navbar {
-    background-color: #005ea1;
-    color: #ffffff;
-    padding: 14px 0;
-    box-shadow: 0 3px 10px rgba(0, 94, 161, 0.25);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 15px 0;
+    border-bottom: 2px solid #e6c25b;
+    box-shadow: 0 4px 22px rgba(212, 175, 55, 0.25); /* Золотое свечение шапки */
     position: sticky;
     top: 0;
     z-index: 100;
@@ -41,27 +42,31 @@ body {
     flex-wrap: wrap;
 }
 
-/* Brand & Gold Cart Icon */
+/* Brand & Glowing Gold Cart */
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #ffffff;
+    font-size: 1.65rem;
+    font-weight: 900;
     text-decoration: none;
     letter-spacing: -0.5px;
-    transition: opacity 0.2s;
+    background: linear-gradient(135deg, #b8860b 0%, #e6b83a 50%, #996515 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
+    transition: transform 0.2s, filter 0.2s;
 }
 
 .brand:hover {
-    opacity: 0.92;
+    transform: scale(1.02);
+    filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.55));
 }
 
 .cart-icon {
-    color: #f5b041; /* Золотой цвет тележки */
+    color: #d4af37;
     flex-shrink: 0;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(0 0 8px rgba(245, 176, 65, 0.75)); /* Свечение тележки */
 }
 
 /* Center Navigation Links */
@@ -73,15 +78,16 @@ body {
 }
 
 .nav-links a:not(.btn) {
-    color: #e0f0ff;
+    color: #4a3f28;
     text-decoration: none;
     font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.2s;
+    font-weight: 600;
+    transition: color 0.2s, text-shadow 0.2s;
 }
 
 .nav-links a:not(.btn):hover {
-    color: #f5b041; /* Золотая подсветка при наведении */
+    color: #b8860b;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
 }
 
 /* Right Side Actions */
@@ -94,20 +100,26 @@ body {
 }
 
 .nav-item {
-    color: #ffffff;
+    color: #4a3f28;
     text-decoration: none;
     font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.2s;
+    font-weight: 600;
+    transition: color 0.2s, text-shadow 0.2s;
 }
 
 .nav-item:hover {
-    color: #f5b041;
+    color: #b8860b;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
 }
 
 .user-link {
-    color: #f5b041; /* Золотой никнейм */
-    font-weight: 700;
+    color: #996515;
+    font-weight: 800;
+    background: #fffbeb;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #f3d06b;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
 }
 
 .logout-form {
@@ -115,108 +127,107 @@ body {
     margin: 0;
 }
 
-/* Buttons */
+/* ================= GLOWING GOLD BUTTONS ================= */
 .btn {
     display: inline-block;
-    padding: 8px 16px;
-    border-radius: 6px;
+    padding: 9px 18px;
+    border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+    transition: all 0.25s ease;
 }
 
 .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 
-/* Золотые акцентные кнопки (+ Post a listing и Register) */
+/* Переливающиеся светящиеся золотые кнопки */
 .btn-post,
 .btn-register {
-    background-color: #f5b041;
-    color: #00335a;
+    background: linear-gradient(135deg, #fce38a 0%, #f3b83a 50%, #d49b27 100%);
+    color: #2c1e05;
+    border: 1px solid #e6b83a;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .btn-post:hover,
 .btn-register:hover {
-    background-color: #e59e2c;
+    background: linear-gradient(135deg, #fff0b3 0%, #f7c548 50%, #dfa62c 100%);
+    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
 }
 
-/* Кнопка Login с золотой рамкой */
+/* Кнопка Login с золотой светящейся рамкой */
 .btn-login {
-    background-color: transparent;
-    color: #f5b041;
-    border: 1.5px solid #f5b041;
+    background: #ffffff;
+    color: #996515;
+    border: 1.5px solid #d4af37;
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
 }
 
 .btn-login:hover {
-    background-color: rgba(245, 176, 65, 0.15);
+    background: #fffbeb;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
 }
 
 /* Кнопка Logout */
 .btn-logout {
-    background-color: #dc2626;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
     color: #ffffff;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
 }
 
 .btn-logout:hover {
-    background-color: #b91c1c;
+    background: linear-gradient(135deg, #f87171, #b91c1c);
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
 }
 
-/* Main Content & Footer */
+/* ================= MAIN CONTENT & FOOTER ================= */
 .main-content {
     flex: 1;
-    padding-top: 30px;
-    padding-bottom: 50px;
+    padding-top: 32px;
+    padding-bottom: 55px;
 }
 
 .footer {
-    background-color: #005ea1;
-    color: #e0f0ff;
+    background: #ffffff;
+    color: #78694a;
     text-align: center;
-    padding: 18px 0;
-    font-size: 0.88rem;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    font-weight: 500;
     margin-top: auto;
-    border-top: 3px solid #f5b041; /* Золотая полоска сверху футера */
+    border-top: 2px solid #e6c25b;
+    box-shadow: 0 -4px 20px rgba(212, 175, 55, 0.18);
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .navbar-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-actions {
-        margin-left: 0;
-        width: 100%;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
-}
-/* ================= AUTH FORMS (Register, Login, Verify) ================= */
+/* ================= AUTH & FORM CARDS ================= */
 .auth-card {
-    max-width: 440px;
+    max-width: 450px;
     margin: 30px auto;
     background-color: #ffffff;
-    padding: 32px;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0, 94, 161, 0.08);
-    border-top: 4px solid #005ea1;
+    padding: 34px;
+    border-radius: 14px;
+    border: 1px solid #f3e2a9;
+    border-top: 4px solid #d4af37;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22); /* Золотое свечение карточек */
 }
 
 .auth-title {
-    color: #005ea1;
-    font-size: 1.6rem;
+    background: linear-gradient(135deg, #996515, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.65rem;
     font-weight: 800;
     margin-bottom: 6px;
     text-align: center;
 }
 
 .auth-subtitle {
-    color: #6b7280;
+    color: #78694a;
     font-size: 0.92rem;
     text-align: center;
     margin-bottom: 24px;
@@ -230,11 +241,10 @@ body {
     display: block;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #374151;
+    color: #4a3f28;
     margin-bottom: 6px;
 }
 
-/* Стили для всех инпутов, которые генерирует Django */
 .auth-form input[type="text"],
 .auth-form input[type="email"],
 .auth-form input[type="password"],
@@ -243,11 +253,11 @@ body {
 .auth-form textarea {
     width: 100%;
     padding: 10px 14px;
-    border: 1.5px solid #cbd5e1;
+    border: 1.5px solid #e6d59e;
     border-radius: 8px;
     font-size: 0.95rem;
-    color: #1f2937;
-    background-color: #f9fafb;
+    color: #2c2518;
+    background-color: #fffdf9;
     transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
@@ -255,14 +265,13 @@ body {
 .auth-form select:focus,
 .auth-form textarea:focus {
     outline: none;
-    border-color: #005ea1;
+    border-color: #d4af37;
     background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 94, 161, 0.15);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); /* Золотое свечение при вводе */
 }
 
-/* Ошибки формы */
 .alert-error {
-    background-color: #fee2e2;
+    background-color: #fef2f2;
     border-left: 4px solid #dc2626;
     color: #991b1b;
     padding: 12px 14px;
@@ -281,7 +290,6 @@ body {
     gap: 2px;
 }
 
-/* Кнопка на всю ширину */
 .btn-full {
     width: 100%;
     padding: 11px;
@@ -293,17 +301,86 @@ body {
     margin-top: 22px;
     text-align: center;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: #6b5e43;
     padding-top: 16px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #f3e8c8;
 }
 
 .auth-footer a {
-    color: #005ea1;
+    color: #b8860b;
     font-weight: 700;
     text-decoration: none;
 }
 
 .auth-footer a:hover {
     text-decoration: underline;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-actions {
+        margin-left: 0;
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid #f3e8c8;
+    }
+}
+/* ================= ПЕРЕОПРЕДЕЛЕНИЕ ОСТАВШИХСЯ СИНИХ ЦВЕТОВ В ЗОЛОТО ================= */
+
+/* 1. Синий фон (баннер поиска, активные вкладки, кнопки, кружки аватаров) -> Золотой градиент со свечением */
+[style*="background: #005ea1"],
+[style*="background:#005ea1"],
+[style*="background-color: #005ea1"] {
+    background: linear-gradient(135deg, #fce38a 0%, #f3b83a 50%, #c89116 100%) !important;
+    color: #2c1e05 !important;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4) !important;
+    border: 1px solid #e6b83a !important;
+}
+
+/* Текст внутри золотого баннера поиска на главной */
+[style*="background: #005ea1"] h1,
+[style*="background: #005ea1"] p {
+    color: #2c1e05 !important;
+}
+
+/* 2. Весь синий текст (заголовки, цены, ссылки) -> Насыщенное золото */
+[style*="color: #005ea1"],
+[style*="color:#005ea1"] {
+    color: #b8860b !important;
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+/* 3. Синие рамки сверху и слева у карточек -> Светящееся золото */
+[style*="border-top: 4px solid #005ea1"],
+[style*="border-left: 4px solid #005ea1"] {
+    border-color: #d4af37 !important;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25) !important;
+}
+
+/* 4. Светло-голубые плашки (статистика в каталоге, непрочитанные сообщения) -> Мягкий золотой фон */
+[style*="background: #e0f0ff"],
+[style*="background: #f0f7ff"] {
+    background: #fffbeb !important;
+    color: #5c4308 !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.22) !important;
+}
+
+/* 5. Все белые карточки товаров и статистики получают легкое золотое свечение при наведении */
+main a[style*="background: #fff"],
+main div[style*="background: #fff"] {
+    border: 1px solid #f3e6bd !important;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main a[style*="background: #fff"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35) !important;
 }

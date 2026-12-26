@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}All Listings — Bazaar{% endblock %}
+
+{% block content %}
+<h1 style="color: #005ea1; margin-bottom: 20px;">All Listings</h1>
+
+<!-- Форма фильтров и сортировки (GET) -->
+<form method="get" style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px;">
+        
+        <input type="text" name="q" value="{{ q }}" placeholder="Search by title..."
+               style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+
+        <select name="category" style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="city" style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+            <option value="">All Cities</option>
+            {% for code, name in cities %}
+                <option value="{{ code }}" {% if selected_city == code %}selected{% endif %}>
+                    {{ name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="condition" style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+            <option value="">Any Condition</option>
+            <option value="new" {% if selected_condition == 'new' %}selected{% endif %}>New</option>
+            <option value="used" {% if selected_condition == 'used' %}selected{% endif %}>Used</option>
+        </select>
+
+        <input type="number" name="price_min" value="{{ price_min }}" placeholder="Price from"
+               style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+
+        <input type="number" name="price_max" value="{{ price_max }}" placeholder="Price to"
+               style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+
+        <select name="sort" style="padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px;">
+            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option>
+            <option value="cheapest" {% if sort == 'cheapest' %}selected{% endif %}>Cheapest first</option>
+            <option value="expensive" {% if sort == 'expensive' %}selected{% endif %}>Most expensive</option>
+            <option value="views" {% if sort == 'views' %}selected{% endif %}>Most viewed</option>
+        </select>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn btn-register">Apply Filters</button>
+        <a href="{% url 'listing-list' %}" class="btn" style="background: #e5e7eb; color: #374151;">Reset</a>
+    </div>
+</form>
+
+<!-- Статистика по отфильтрованным товарам (aggregate) -->
+<div style="background: #e0f0ff; border-left: 4px solid #005ea1; padding: 12px 18px; border-radius: 8px; margin-bottom: 24px; display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.92rem; color: #00335a;">
+    <span>Found: <strong>{{ stats.count }}</strong></span>
+    <span>Min price: <strong>{{ stats.min_price|default:0 }} so'm</strong></span>
+    <span>Max price: <strong>{{ stats.max_price|default:0 }} so'm</strong></span>
+    <span>Avg price: <strong>{{ stats.avg_price|floatformat:0|default:0 }} so'm</strong></span>
+</div>
+
+<!-- Сетка объявлений -->
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+    {% for item in listings %}
+        <a href="{% url 'listing-detail' item.pk %}" style="background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+            {% if item.photo %}
+                <img src="{{ item.photo.url }}" alt="{{ item.title }}" style="width: 100%; height: 180px; object-fit: cover;">
+            {% endif %}
+            <div style="padding: 14px;">
+                <div style="font-size: 0.8rem; color: #6b7280; margin-bottom: 4px;">
+                    {{ item.category.name }} · {{ item.get_city_display }}
+                </div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: #111827;">{{ item.title }}</h3>
+                <div style="font-weight: 800; color: #005ea1; font-size: 1.15rem; margin-bottom: 6px;">{{ item.price }} so'm</div>
+                <div style="font-size: 0.78rem; color: #9ca3af;">{{ item.created_at|date:"d M Y" }}</div>
+            </div>
+        </a>
+    {% empty %}
+        <p style="color: #6b7280; font-size: 1.1rem;">Nothing found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
