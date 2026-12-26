@@ -25,10 +25,10 @@ class Listing(models.Model):
     title=models.CharField(max_length=200)
     description=models.TextField()
     price=models.PositiveIntegerField()
-    category=models.ForeignKey(Category, on_delete=models.CASCADE, related_name='listing')
+    category=models.ForeignKey(Category, on_delete=models.CASCADE, related_name='listings')
     owner=models.ForeignKey(settings.AUTH_USER_MODEL, related_name='listings', on_delete=models.CASCADE)
     city=models.CharField(max_length=20,choices=CITY_CHOICE)
-    condition=models.CharField(choices=[('new','New'), ('used','Used')])
+    condition=models.CharField(max_length=10,choices=[('new','New'), ('used','Used')])
     photo=models.ImageField(upload_to='listings/', blank=True)
     is_sold=models.BooleanField(default=False)
     views=models.PositiveIntegerField(default=0)
@@ -43,5 +43,8 @@ class Listing(models.Model):
 
 class Favorite(models.Model):
     user=models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    listings=models.ForeignKey(Listing, related_name='favorited_by', on_delete=models.CASCADE)
+    listing=models.ForeignKey(Listing, related_name='favorited_by', on_delete=models.CASCADE)
     created_at=	models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.user} {self.listing} {self.created_at}'

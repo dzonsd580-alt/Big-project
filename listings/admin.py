@@ -14,5 +14,5 @@ class ListingAdmin(admin.ModelAdmin):
 
 @admin.register(Favorite)
 class FavoriteAdmin(admin.ModelAdmin):
-    list_display = ('user', 'listings', 'created_at')
+    list_display = ('user', 'listing', 'created_at')
     search_fields = ('user__username', 'listing__title')

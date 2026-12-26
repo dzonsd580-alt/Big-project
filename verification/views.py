@@ -6,6 +6,11 @@ from django.core.mail import send_mail
 from django.contrib.auth import login, get_user_model,authenticate,logout
 import secrets
 from django.contrib.auth.password_validation import validate_password
+from django.db.models import Avg, Count
+from .models import Review
+from .froms import ProfileEditForm, ReviewForm
+from listings.models import Listing, Favorite
+from django.contrib.auth.decorators import login_required
 
 def register(request):
     if request.method=='POST':
@@ -142,3 +147,85 @@ def password_confirm(reqeust,pk):
             email_code.delete()
             return redirect('login')
         return render(reqeust,'verification/password_confirm.html',{'user_obj':user, 'errors':errors})
+
+
+
+
+
+@login_required
+def profile_view(request):
+    my_listings = Listing.objects.filter(owner=request.user)
+    listings_count = my_listings.count()
+    sold_count = my_listings.filter(is_sold=True).count()
+    favorites_count = Favorite.objects.filter(user=request.user).count()
+    avg_rating = Review.objects.filter(seller=request.user).aggregate(avg=Avg('rating'))['avg']
+
+    context = {
+        'listings_count': listings_count,
+        'sold_count': sold_count,
+        'favorites_count': favorites_count,
+        'avg_rating': avg_rating,
+    }
+    return render(request, 'accounts/profile.html', context)
+
+@login_required
+def profile_edit_view(request):
+    if request.method == 'POST':
+        form = ProfileEditForm(request.POST, request.FILES, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    else:
+        form = ProfileEditForm(instance=request.user)
+    return render(request, 'accounts/profile_edit.html', {'form': form})
+
+
+def seller_detail_view(request, pk):
+    seller = get_object_or_404(User, pk=pk)
+    
+    active_listings = Listing.objects.filter(owner=seller, is_sold=False).select_related('category').order_by('-created_at')
+    sold_count = Listing.objects.filter(owner=seller, is_sold=True).count()
+    
+    reviews = Review.objects.filter(seller=seller).select_related('author').order_by('-created_at')
+    rating_stats = reviews.aggregate(avg_rating=Avg('rating'), total_reviews=Count('id'))
+
+    
+    can_review = False
+    if request.user.is_authenticated and request.user != seller:
+        already_reviewed = Review.objects.filter(seller=seller, author=request.user).exists()
+        if not already_reviewed:
+            can_review = True
+
+    form = ReviewForm()
+    context = {
+        'seller': seller,
+        'active_listings': active_listings,
+        'sold_count': sold_count,
+        'reviews': reviews,
+        'rating_stats': rating_stats,
+        'can_review': can_review,
+        'form': form,
+    }
+    return render(request, 'accounts/seller_detail.html', context)
+
+@login_required
+def review_create_view(request, pk):
+    seller = get_object_or_404(User, pk=pk)
+    if request.method == 'POST' and request.user != seller:
+        if not Review.objects.filter(seller=seller, author=request.user).exists():
+            form = ReviewForm(request.POST)
+            if form.is_valid():
+                review = form.save(commit=False)
+                review.seller = seller
+                review.author = request.user
+                review.save()
+    return redirect('seller-detail', pk=seller.pk)
+
+
+@login_required
+def review_delete_view(request, pk):
+    review = get_object_or_404(Review, pk=pk, author=request.user)
+    seller_pk = review.seller.pk
+    if request.method == 'POST':
+        review.delete()
+    return redirect('seller-detail', pk=seller_pk)
