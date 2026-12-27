@@ -13,14 +13,14 @@ class Registration(forms.ModelForm):
         model = User
         fields = ['username', 'email']
 
-    # 1. Проверка одного поля называется clean_<имя_поля>
+
     def clean_email(self):
         email = self.cleaned_data.get('email')
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError('This email is busy, try another.')
         return email
 
-    # 2. Общая проверка нескольких полей называется строго clean(self)
+   
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get('password')
@@ -46,8 +46,8 @@ class ProfileEditForm(forms.ModelForm):
     def clean_phone(self):
         phone = self.cleaned_data.get('phone', '').strip()
         if phone:
-            if not phone.startswith('+998') or len(phone) != 13:
-                raise forms.ValidationError('Phone must start with +998 and be 13 characters long.')
+            if not phone.startswith('+992') or len(phone) != 13:
+                raise forms.ValidationError('Phone must start with +992 and be 13 characters long.')
         return phone
 
 

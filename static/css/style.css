@@ -1,4 +1,4 @@
-/* Reset & Base Styles */
+/* ================= RESET & RED-WHITE WINTER GRADIENT ================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,28 +7,41 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(180deg, #ffffff 0%, #fdfbf5 50%, #f9f5e8 100%);
-    color: #2c2518;
+    background: linear-gradient(160deg, #ffe4e6 0%, #fff5f5 35%, #ffffff 70%, #fecdd3 100%);
+    background-attachment: fixed;
+    color: #1f2937;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     line-height: 1.5;
+    overflow-x: hidden;
+}
+
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
 }
 
 .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-/* ================= WHITE & GLOWING GOLD NAVBAR ================= */
+/* ================= MODERN 2026 GLASS NAVBAR ================= */
 .navbar {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    padding: 15px 0;
-    border-bottom: 2px solid #e6c25b;
-    box-shadow: 0 4px 22px rgba(212, 175, 55, 0.25); /* Золотое свечение шапки */
+    background: linear-gradient(110deg, rgba(136, 19, 55, 0.94) 0%, rgba(185, 28, 28, 0.94) 50%, rgba(127, 29, 29, 0.96) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 12px 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(153, 27, 27, 0.28);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -38,88 +51,61 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
+    gap: 16px;
 }
 
-/* Brand & Glowing Gold Cart */
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.65rem;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 1.6rem;
     font-weight: 900;
     text-decoration: none;
-    letter-spacing: -0.5px;
-    background: linear-gradient(135deg, #b8860b 0%, #e6b83a 50%, #996515 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
-    transition: transform 0.2s, filter 0.2s;
+    letter-spacing: -0.6px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .brand:hover {
-    transform: scale(1.02);
-    filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.55));
+    transform: scale(1.04);
 }
 
-.cart-icon {
-    color: #d4af37;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 8px rgba(245, 176, 65, 0.75)); /* Свечение тележки */
+.tree-icon {
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.8));
+    animation: treeSway 3s ease-in-out infinite;
 }
 
-/* Center Navigation Links */
+@keyframes treeSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
+    gap: 6px;
 }
 
-.nav-links a:not(.btn) {
-    color: #4a3f28;
+.nav-link {
+    color: rgba(255, 255, 255, 0.88);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
-    transition: color 0.2s, text-shadow 0.2s;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
 }
 
-.nav-links a:not(.btn):hover {
-    color: #b8860b;
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+.nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
 }
 
-/* Right Side Actions */
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     margin-left: auto;
-    flex-wrap: wrap;
-}
-
-.nav-item {
-    color: #4a3f28;
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: color 0.2s, text-shadow 0.2s;
-}
-
-.nav-item:hover {
-    color: #b8860b;
-    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
-}
-
-.user-link {
-    color: #996515;
-    font-weight: 800;
-    background: #fffbeb;
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1px solid #f3d06b;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
 }
 
 .logout-form {
@@ -127,260 +113,793 @@ body {
     margin: 0;
 }
 
-/* ================= GLOWING GOLD BUTTONS ================= */
-.btn {
+.btn-modern-post {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    background: #ffffff;
+    color: #b91c1c;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-modern-post:hover {
+    transform: translateY(-2px);
+    background: #fff1f2;
+    box-shadow: 0 8px 22px rgba(255, 255, 255, 0.35);
+}
+
+.nav-pill-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.nav-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: #fff1f2;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.nav-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.unread-badge {
+    background: #facc15;
+    color: #422006;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+
+.profile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px 0 5px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.profile-chip:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+}
+
+.avatar-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #451a03;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.82rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-modern-logout {
+    height: 38px;
+    padding: 0 14px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fecdd3;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-modern-logout:hover {
+    background: #450a0a;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-modern-login {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: all 0.2s ease;
+}
+
+.btn-modern-login:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-modern-register {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 18px;
+    background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+    color: #422006;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 800;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+    transition: all 0.25s ease;
+}
+
+.btn-modern-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.55);
+}
+
+/* Светящаяся гирлянда */
+.garland {
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0 10px;
+}
+
+.garland span {
+    width: 10px;
+    height: 13px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
     display: inline-block;
-    padding: 9px 18px;
-    border-radius: 8px;
+    animation: glowBulb 1.6s infinite alternate;
+}
+
+.garland span:nth-child(4n+1) {
+    background: #fef08a;
+    box-shadow: 0 0 10px #facc15, 0 0 18px #facc15;
+    animation-delay: 0s;
+}
+.garland span:nth-child(4n+2) {
+    background: #fca5a5;
+    box-shadow: 0 0 10px #ef4444, 0 0 18px #ef4444;
+    animation-delay: 0.4s;
+}
+.garland span:nth-child(4n+3) {
+    background: #86efac;
+    box-shadow: 0 0 10px #22c55e, 0 0 18px #22c55e;
+    animation-delay: 0.8s;
+}
+.garland span:nth-child(4n+4) {
+    background: #93c5fd;
+    box-shadow: 0 0 10px #3b82f6, 0 0 18px #3b82f6;
+    animation-delay: 1.2s;
+}
+
+@keyframes glowBulb {
+    0% { opacity: 0.45; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.12); }
+}
+
+/* ================= GENERAL BUTTONS ================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 10px;
     font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
 }
 
 .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
 }
 
-/* Переливающиеся светящиеся золотые кнопки */
-.btn-post,
 .btn-register {
-    background: linear-gradient(135deg, #fce38a 0%, #f3b83a 50%, #d49b27 100%);
-    color: #2c1e05;
-    border: 1px solid #e6b83a;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-}
-
-.btn-post:hover,
-.btn-register:hover {
-    background: linear-gradient(135deg, #fff0b3 0%, #f7c548 50%, #dfa62c 100%);
-    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.9);
-    transform: translateY(-1px);
-}
-
-/* Кнопка Login с золотой светящейся рамкой */
-.btn-login {
-    background: #ffffff;
-    color: #996515;
-    border: 1.5px solid #d4af37;
-    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
-}
-
-.btn-login:hover {
-    background: #fffbeb;
-    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
-}
-
-/* Кнопка Logout */
-.btn-logout {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
     color: #ffffff;
-    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+.btn-register:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+}
+
+.btn-logout {
+    background: #991b1b;
+    color: #ffffff;
 }
 
 .btn-logout:hover {
-    background: linear-gradient(135deg, #f87171, #b91c1c);
-    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+    background: #7f1d1d;
 }
 
-/* ================= MAIN CONTENT & FOOTER ================= */
-.main-content {
-    flex: 1;
-    padding-top: 32px;
-    padding-bottom: 55px;
+.btn-reset {
+    background: #fee2e2;
+    color: #991b1b;
 }
 
-.footer {
-    background: #ffffff;
-    color: #78694a;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-top: auto;
-    border-top: 2px solid #e6c25b;
-    box-shadow: 0 -4px 20px rgba(212, 175, 55, 0.18);
+.btn-reset:hover {
+    background: #fecaca;
 }
 
-/* ================= AUTH & FORM CARDS ================= */
-.auth-card {
-    max-width: 450px;
-    margin: 30px auto;
-    background-color: #ffffff;
-    padding: 34px;
-    border-radius: 14px;
-    border: 1px solid #f3e2a9;
-    border-top: 4px solid #d4af37;
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22); /* Золотое свечение карточек */
-}
-
-.auth-title {
-    background: linear-gradient(135deg, #996515, #d4af37);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 1.65rem;
+/* ================= ONE-ROW FILTER BAR ================= */
+.page-title {
+    color: #991b1b;
+    font-size: 1.8rem;
     font-weight: 800;
-    margin-bottom: 6px;
-    text-align: center;
-}
-
-.auth-subtitle {
-    color: #78694a;
-    font-size: 0.92rem;
-    text-align: center;
-    margin-bottom: 24px;
-}
-
-.auth-form .form-group {
     margin-bottom: 18px;
 }
 
-.form-label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #4a3f28;
-    margin-bottom: 6px;
+.filter-bar {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #fecdd3;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
 }
 
+.filter-input {
+    height: 36px;
+    padding: 0 10px;
+    border: 1.5px solid #fecdd3;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: #1f2937;
+    background: #fffafa;
+    min-width: 0;
+    flex: 1 1 115px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-search {
+    flex: 1.6 1 160px;
+}
+
+.filter-sm {
+    flex: 0.85 1 95px;
+}
+
+.filter-price {
+    flex: 0.85 1 90px;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #dc2626;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.btn-filter {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+}
+
+.stats-strip {
+    background: linear-gradient(90deg, #fff1f2, #ffffff);
+    border-left: 4px solid #dc2626;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #7f1d1d;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.06);
+}
+
+/* ================= LISTING CARDS ================= */
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 22px;
+}
+
+.listing-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #ffe4e6;
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.07);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    animation: cardFadeIn 0.4s ease both;
+}
+
+Используйте код с осторожностью.
+@keyframes cardFadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.listing-card:hover {
+transform: translateY(-5px);
+border-color: #fca5a5;
+box-shadow: 0 12px 26px rgba(220, 38, 38, 0.18);
+}
+.card-img-wrap {
+width: 100%;
+height: 215px;
+background: #fff5f5;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 8px;
+border-bottom: 1px solid #ffe4e6;
+overflow: hidden;
+}
+.card-img-wrap img {
+max-width: 100%;
+max-height: 100%;
+width: auto;
+height: auto;
+object-fit: contain;
+border-radius: 8px;
+transition: transform 0.3s ease;
+}
+.listing-card:hover .card-img-wrap img {
+transform: scale(1.04);
+}
+.no-photo {
+color: #9ca3af;
+font-weight: 600;
+font-size: 0.9rem;
+}
+.card-body {
+padding: 14px 16px;
+display: flex;
+flex-direction: column;
+flex: 1;
+min-width: 0;
+}
+.card-meta {
+font-size: 0.78rem;
+color: #6b7280;
+margin-bottom: 4px;
+}
+.card-title {
+font-size: 1.05rem;
+font-weight: 700;
+color: #111827;
+margin-bottom: 8px;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+.card-price {
+font-weight: 800;
+color: #dc2626;
+font-size: 1.15rem;
+margin-top: auto;
+margin-bottom: 4px;
+}
+.card-date {
+font-size: 0.76rem;
+color: #9ca3af;
+}
+.card-title,
+.card-body,
+.listing-card,
+main h1, main h2, main h3, main p, main div, main a, main td, main th {
+overflow-wrap: break-word;
+word-wrap: break-word;
+word-break: break-word;
+}
+/* ================= MAIN, FOOTER & AUTH CARDS ================= */
+.main-content {
+flex: 1;
+padding-top: 30px;
+padding-bottom: 60px;
+position: relative;
+z-index: 2;
+}
+.footer {
+background: linear-gradient(90deg, #881337, #b91c1c);
+color: #ffe4e6;
+text-align: center;
+padding: 18px 0;
+font-size: 0.9rem;
+margin-top: auto;
+position: relative;
+z-index: 2;
+}
+.auth-card {
+max-width: 450px;
+margin: 30px auto;
+background-color: #ffffff;
+padding: 32px;
+border-radius: 16px;
+border: 1px solid #fecdd3;
+border-top: 4px solid #dc2626;
+box-shadow: 0 10px 28px rgba(220, 38, 38, 0.14);
+}
+.auth-title {
+color: #991b1b;
+font-size: 1.65rem;
+font-weight: 800;
+margin-bottom: 6px;
+text-align: center;
+}
+.auth-subtitle {
+color: #6b7280;
+font-size: 0.92rem;
+text-align: center;
+margin-bottom: 24px;
+}
+.auth-form .form-group {
+margin-bottom: 18px;
+}
+.form-label {
+display: block;
+font-size: 0.9rem;
+font-weight: 600;
+color: #374151;
+margin-bottom: 6px;
+}
 .auth-form input[type="text"],
 .auth-form input[type="email"],
 .auth-form input[type="password"],
 .auth-form input[type="number"],
 .auth-form select,
 .auth-form textarea {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1.5px solid #e6d59e;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    color: #2c2518;
-    background-color: #fffdf9;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+width: 100%;
+padding: 10px 14px;
+border: 1.5px solid #fecdd3;
+border-radius: 10px;
+font-size: 0.95rem;
+color: #111827;
+background-color: #fffafa;
+transition: border-color 0.2s, box-shadow 0.2s;
 }
-
 .auth-form input:focus,
 .auth-form select:focus,
 .auth-form textarea:focus {
-    outline: none;
-    border-color: #d4af37;
-    background-color: #ffffff;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); /* Золотое свечение при вводе */
+outline: none;
+border-color: #dc2626;
+background-color: #ffffff;
+box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
-
 .alert-error {
-    background-color: #fef2f2;
-    border-left: 4px solid #dc2626;
-    color: #991b1b;
-    padding: 12px 14px;
-    border-radius: 6px;
-    margin-bottom: 18px;
-    font-size: 0.9rem;
+background-color: #fef2f2;
+border-left: 4px solid #dc2626;
+color: #991b1b;
+padding: 12px 14px;
+border-radius: 8px;
+margin-bottom: 18px;
+font-size: 0.9rem;
 }
-
 .field-error {
-    color: #dc2626;
-    font-size: 0.83rem;
-    font-weight: 500;
-    margin-top: 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+color: #dc2626;
+font-size: 0.83rem;
+font-weight: 500;
+margin-top: 5px;
+display: flex;
+flex-direction: column;
+gap: 2px;
 }
-
 .btn-full {
-    width: 100%;
-    padding: 11px;
-    font-size: 1rem;
-    margin-top: 6px;
+width: 100%;
+padding: 11px;
+font-size: 1rem;
+margin-top: 6px;
 }
-
 .auth-footer {
-    margin-top: 22px;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #6b5e43;
-    padding-top: 16px;
-    border-top: 1px solid #f3e8c8;
+margin-top: 22px;
+text-align: center;
+font-size: 0.9rem;
+color: #4b5563;
+padding-top: 16px;
+border-top: 1px solid #ffe4e6;
 }
-
 .auth-footer a {
-    color: #b8860b;
-    font-weight: 700;
-    text-decoration: none;
+color: #dc2626;
+font-weight: 700;
+text-decoration: none;
 }
-
 .auth-footer a:hover {
-    text-decoration: underline;
-    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+text-decoration: underline;
 }
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .navbar-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-actions {
-        margin-left: 0;
-        width: 100%;
-        padding-top: 10px;
-        border-top: 1px solid #f3e8c8;
-    }
-}
-/* ================= ПЕРЕОПРЕДЕЛЕНИЕ ОСТАВШИХСЯ СИНИХ ЦВЕТОВ В ЗОЛОТО ================= */
-
-/* 1. Синий фон (баннер поиска, активные вкладки, кнопки, кружки аватаров) -> Золотой градиент со свечением */
-[style*="background: #005ea1"],
+/* ================= OVERRIDE OLD INLINE COLORS ================= / */
+[style="background: #005ea1"],
 [style*="background:#005ea1"],
 [style*="background-color: #005ea1"] {
-    background: linear-gradient(135deg, #fce38a 0%, #f3b83a 50%, #c89116 100%) !important;
-    color: #2c1e05 !important;
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4) !important;
-    border: 1px solid #e6b83a !important;
+background: linear-gradient(135deg, #991b1b 0%, #ef4444 100%) !important;
+color: #ffffff !important;
+box-shadow: 0 8px 24px rgba(220, 38, 38, 0.28) !important;
 }
-
-/* Текст внутри золотого баннера поиска на главной */
-[style*="background: #005ea1"] h1,
-[style*="background: #005ea1"] p {
-    color: #2c1e05 !important;
-}
-
-/* 2. Весь синий текст (заголовки, цены, ссылки) -> Насыщенное золото */
 [style*="color: #005ea1"],
 [style*="color:#005ea1"] {
-    color: #b8860b !important;
-    text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+color: #dc2626 !important;
 }
-
-/* 3. Синие рамки сверху и слева у карточек -> Светящееся золото */
 [style*="border-top: 4px solid #005ea1"],
 [style*="border-left: 4px solid #005ea1"] {
-    border-color: #d4af37 !important;
-    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25) !important;
+border-color: #dc2626 !important;
 }
-
-/* 4. Светло-голубые плашки (статистика в каталоге, непрочитанные сообщения) -> Мягкий золотой фон */
 [style*="background: #e0f0ff"],
 [style*="background: #f0f7ff"] {
-    background: #fffbeb !important;
-    color: #5c4308 !important;
-    border-color: #d4af37 !important;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.22) !important;
+background: #fff1f2 !important;
+color: #7f1d1d !important;
+border-color: #dc2626 !important;
+}
+main img[style*="object-fit: cover"] {
+object-fit: contain !important;
+background: #fff5f5 !important;
+padding: 6px !important;
+height: 210px !important;
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+.navbar-inner {
+flex-wrap: wrap;
+}
+.filter-bar {
+flex-wrap: wrap;
+}
+}
+@media (max-width: 768px) {
+.nav-actions {
+width: 100%;
+flex-wrap: wrap;
+padding-top: 8px;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
 }
 
-/* 5. Все белые карточки товаров и статистики получают легкое золотое свечение при наведении */
-main a[style*="background: #fff"],
-main div[style*="background: #fff"] {
-    border: 1px solid #f3e6bd !important;
-    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14) !important;
+/* ================= HOLIDAY HERO BANNER WITH GIFTS ================= */
+.hero-holiday {
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #fff1f2 45%, #ffe4e6 100%);
+    border: 2px solid #fecdd3;
+    border-radius: 22px;
+    padding: 42px 32px;
+    margin-bottom: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(220, 38, 38, 0.14), inset 0 0 30px rgba(255, 255, 255, 0.9);
+}
+
+.hero-holiday::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-center {
+    flex: 1;
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.hero-title {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: #1f2937;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+    line-height: 1.15;
+}
+
+.hero-title span {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 22px;
+}
+
+/* Поисковая капсула в баннере */
+.hero-search-form {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 999px;
+    border: 2px solid #fca5a5;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.12);
+    max-width: 540px;
+    margin: 0 auto;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hero-search-form:focus-within {
+    border-color: #dc2626;
+    box-shadow: 0 10px 28px rgba(220, 38, 38, 0.22);
+}
+
+.hero-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    color: #111827;
+    outline: none;
+    min-width: 0;
+}
+
+.hero-search-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-main a[style*="background: #fff"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35) !important;
+.hero-search-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+}
+
+/* Анимация парящих подарков */
+.hero-gifts {
+    flex-shrink: 0;
+    filter: drop-shadow(0 10px 16px rgba(153, 27, 27, 0.18));
+}
+
+.gift-float-1 {
+    animation: floatGift 3.4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.gift-float-2 {
+    animation: floatGift 4s ease-in-out infinite reverse;
+    transform-origin: center;
+}
+
+@keyframes floatGift {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* Заголовки секций и пилюли категорий */
+.section-heading {
+    color: #991b1b;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.categories-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #fecdd3;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #1f2937;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.06);
+    transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+}
+
+.cat-count {
+    background: #ffe4e6;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.cat-pill:hover .cat-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+@media (max-width: 820px) {
+    .hero-gifts {
+        display: none;
+    }
+    .hero-title {
+        font-size: 1.8rem;
+    }
 }

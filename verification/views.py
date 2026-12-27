@@ -111,7 +111,7 @@ def reset_password(request):
             )
             return redirect('password-reset-confirm', pk=user.pk)
 
-    return render(request, 'verification/password_reset.html', {'error': error})
+    return render(request, 'verification/reset_password.html', {'error': error})
 
 def password_confirm(request, pk):
     user = get_object_or_404(User, pk=pk)
@@ -142,7 +142,7 @@ def password_confirm(request, pk):
             email_code.delete()
             return redirect('login')
 
-    return render(request, 'verification/password_reset_confirm.html', {'user_obj': user, 'errors': errors})
+    return render(request, 'verification/password_confirm.html', {'user_obj': user, 'errors': errors})
 
 @login_required
 def profile_view(request):

@@ -8,15 +8,15 @@ class Listingform(forms.ModelForm):
         labels = {
             'title': 'Title',
             'description': 'Description',
-            'price': 'Price (in so\'m)',
+            'price': 'Price (in somoni)',
             'category': 'Category',
             'city': 'City',
             'condition': 'Condition',
             'photo': 'Photo',
         }
         widgets = {
-            'title': forms.TextInput(attrs={'placeholder': 'e.g. iPhone 14 Pro 256GB'}),
-            'description': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Describe your item in detail...'}),
+            'title': forms.TextInput(attrs={'placeholder': 'T-shirt for GYM'}),
+            'description': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Describe your item'}),
             'price': forms.NumberInput(attrs={'placeholder': '0'}),
         }
 
