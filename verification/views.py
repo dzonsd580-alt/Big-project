@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.mail import send_mail
 from django.contrib.auth import login, get_user_model, authenticate, logout
 from django.contrib.auth.password_validation import validate_password
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.db.models import Avg, Count
 from .models import Emailcode, Review
 from .froms import Registration, ProfileEditForm, ReviewForm
@@ -144,6 +144,8 @@ def password_confirm(request, pk):
 
     return render(request, 'verification/password_confirm.html', {'user_obj': user, 'errors': errors})
 
+
+@permission_required
 @login_required
 def profile_view(request):
     my_listings = Listing.objects.filter(owner=request.user)
@@ -159,7 +161,7 @@ def profile_view(request):
         'avg_rating': avg_rating,
     }
     return render(request, 'verification/profile.html', context)
-
+@permission_required
 @login_required
 def profile_edit_view(request):
     if request.method == 'POST':

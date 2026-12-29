@@ -1,10 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.db.models import Avg, Sum, Min, Max, Count, Q
 from .models import Listing, Category, Favorite
 from .forms import Listingform
+from django.contrib.auth.decorators import login_required
 from verification.models import CITY_CHOICES
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 User = get_user_model()
 
@@ -44,40 +47,49 @@ def listing_detail_view(request, pk):
     return render(request, 'listing/listing_detail.html', context)
 
 
-@login_required
-def listing_create_view(request):
-    if request.method == 'POST':
-        form = Listingform(request.POST, request.FILES)
-        if form.is_valid():
-            listing = form.save(commit=False)
-            listing.owner = request.user
-            listing.save()
-            return redirect('listing-detail', pk=listing.pk)
-    else:
-        form = Listingform()
-    return render(request, 'listing/listing_form.html', {'form': form, 'is_edit': False})
+class ListingCreateView(LoginRequiredMixin, CreateView):
+    model = Listing
+    form_class = Listingform
+    template_name = 'listing/listing_form.html'
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['is_edit'] = False
+        return context
+
+    def get_success_url(self):
+        return reverse_lazy('listing-detail', kwargs={'pk': self.object.pk})
 
 
-@login_required
-def listing_update_view(request, pk):
-    listing = get_object_or_404(Listing, pk=pk, owner=request.user)
-    if request.method == 'POST':
-        form = Listingform(request.POST, request.FILES, instance=listing)
-        if form.is_valid():
-            form.save()
-            return redirect('listing-detail', pk=listing.pk)
-    else:
-        form = Listingform(instance=listing)
-    return render(request, 'listing/listing_form.html', {'form': form, 'is_edit': True, 'listing': listing})
+class ListingUpdateView(LoginRequiredMixin, UpdateView):
+    model = Listing
+    form_class = Listingform
+    template_name = 'listing/listing_form.html'
+
+    def get_queryset(self):
+        return Listing.objects.filter(owner=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['is_edit'] = True
+        return context
+
+    def get_success_url(self):
+        return reverse_lazy('listing-detail', kwargs={'pk': self.object.pk})
 
 
-@login_required
-def listing_delete_view(request, pk):
-    listing = get_object_or_404(Listing, pk=pk, owner=request.user)
-    if request.method == 'POST':
-        listing.delete()
-        return redirect('my-listings')
-    return render(request, 'listing/listing_confirm_delete.html', {'listing': listing})
+class ListingDeleteView(LoginRequiredMixin, DeleteView):
+    model = Listing
+    template_name = 'listing/listing_confirm_delete.html'
+    context_object_name = 'listing'
+    success_url = reverse_lazy('my-listings')
+
+    def get_queryset(self):
+        return Listing.objects.filter(owner=self.request.user)
 
 
 @login_required
@@ -101,74 +113,96 @@ def my_listings_view(request):
     return render(request, 'listing/my_listings.html', {'listings': listings, 'stats': stats})
 
 
-def listing_list_view(request):
-    listings = Listing.objects.filter(is_sold=False).select_related('category', 'owner')
+class ListingListView(ListView):
+    model = Listing
+    template_name = 'listing/listing_list.html'
+    context_object_name = 'listings'
 
-    q = request.GET.get('q', '').strip()
-    category_id = request.GET.get('category', '')
-    city = request.GET.get('city', '')
-    condition = request.GET.get('condition', '')
-    price_min = request.GET.get('price_min', '')
-    price_max = request.GET.get('price_max', '')
-    sort = request.GET.get('sort', 'newest')
+    def get_queryset(self):
+        listings = Listing.objects.filter(is_sold=False).select_related('category', 'owner')
 
-    if q:
-        listings = listings.filter(title__icontains=q)
-    if category_id:
-        listings = listings.filter(category_id=category_id)
-    if city:
-        listings = listings.filter(city=city)
-    if condition:
-        listings = listings.filter(condition=condition)
-    if price_min:
-        listings = listings.filter(price__gte=price_min)
-    if price_max:
-        listings = listings.filter(price__lte=price_max)
+        q = self.request.GET.get('q', '').strip()
+        category_id = self.request.GET.get('category', '')
+        city = self.request.GET.get('city', '')
+        condition = self.request.GET.get('condition', '')
+        price_min = self.request.GET.get('price_min', '')
+        price_max = self.request.GET.get('price_max', '')
+        sort = self.request.GET.get('sort', 'newest')
 
-    if sort == 'cheapest':
-        listings = listings.order_by('price')
-    elif sort == 'expensive':
-        listings = listings.order_by('-price')
-    elif sort == 'views':
-        listings = listings.order_by('-views')
-    else:
-        listings = listings.order_by('-created_at')
+        if q:
+            listings = listings.filter(title__icontains=q)
+        if category_id:
+            listings = listings.filter(category_id=category_id)
+        if city:
+            listings = listings.filter(city=city)
+        if condition:
+            listings = listings.filter(condition=condition)
+        if price_min:
+            listings = listings.filter(price__gte=price_min)
+        if price_max:
+            listings = listings.filter(price__lte=price_max)
 
-    stats = listings.aggregate(
-        count=Count('id'),
-        min_price=Min('price'),
-        max_price=Max('price'),
-        avg_price=Avg('price'),
-    )
+        if sort == 'cheapest':
+            listings = listings.order_by('price')
+        elif sort == 'expensive':
+            listings = listings.order_by('-price')
+        elif sort == 'views':
+            listings = listings.order_by('-views')
+        else:
+            listings = listings.order_by('-created_at')
 
-    context = {
-        'listings': listings,
-        'categories': Category.objects.all(),
-        'cities': CITY_CHOICES,
-        'stats': stats,
-        'q': q,
-        'selected_category': category_id,
-        'selected_city': city,
-        'selected_condition': condition,
-        'price_min': price_min,
-        'price_max': price_max,
-        'sort': sort,
-    }
-    return render(request, 'listing/listing_list.html', context)
+        return listings
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        stats = self.object_list.aggregate(
+            count=Count('id'),
+            min_price=Min('price'),
+            max_price=Max('price'),
+            avg_price=Avg('price'),
+        )
+
+        context.update({
+            'categories': Category.objects.all(),
+            'cities': CITY_CHOICES,
+            'stats': stats,
+            'q': self.request.GET.get('q', '').strip(),
+            'selected_category': self.request.GET.get('category', ''),
+            'selected_city': self.request.GET.get('city', ''),
+            'selected_condition': self.request.GET.get('condition', ''),
+            'price_min': self.request.GET.get('price_min', ''),
+            'price_max': self.request.GET.get('price_max', ''),
+            'sort': self.request.GET.get('sort', 'newest'),
+        })
+        return context
 
 
-def categories_view(request):
-    categories = Category.objects.annotate(
-        listings_count=Count('listings', filter=Q(listings__is_sold=False)),
-        avg_price=Avg('listings__price', filter=Q(listings__is_sold=False))
-    )
-    return render(request, 'listing/categories.html', {'categories': categories})
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'listing/categories.html'
+    context_object_name = 'categories'
+
+    def get_queryset(self):
+        return Category.objects.annotate(
+            listings_count=Count('listings', filter=Q(listings__is_sold=False)),
+            avg_price=Avg('listings__price', filter=Q(listings__is_sold=False))
+        )
 
 
-def category_detail_view(request, pk):
-    category = get_object_or_404(Category, pk=pk)
-    listings = category.listings.filter(is_sold=False).select_related('owner').order_by('-created_at')
-    return render(request, 'listing/category_detail.html', {'category': category, 'listings': listings})
+class CategoryDetailView(ListView):
+    model = Listing
+    template_name = 'listing/category_detail.html'
+    context_object_name = 'listings'
+
+    def get_queryset(self):
+        self.category = get_object_or_404(Category, pk=self.kwargs['pk'])
+        return self.category.listings.filter(is_sold=False).select_related('owner').order_by('-created_at')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category'] = self.category
+        return context
 
 
 @login_required
@@ -194,7 +228,6 @@ def stats_view(request):
         avg_price=Avg('price'),
     )
     total_users = User.objects.count()
-
     categories_stats = Category.objects.annotate(
         listings_count=Count('listings'),
         avg_price=Avg('listings__price'),

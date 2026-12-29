@@ -38,4 +38,5 @@ class Listingform(forms.ModelForm):
             if len(description)<20:
                 raise forms.ValidationError('Description must be at least 20 characters long.')
             return description
+
         
